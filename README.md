@@ -2,6 +2,8 @@
 
 An interactive website that teaches Chinese mahjong (Hong Kong style) to complete beginners, in simple English. You do not need to know the rules or read Chinese.
 
+**[Start learning: aravinda89.github.io/Mahjong-from-Zero](https://aravinda89.github.io/Mahjong-from-Zero/)**
+
 ## What is inside
 
 - **17 short lessons** in three levels, each with a quiz
@@ -14,7 +16,7 @@ An interactive website that teaches Chinese mahjong (Hong Kong style) to complet
 
 ## Run it
 
-Open `index.html` in a browser. There is nothing to install or build.
+Use the website above, or download the files and open `index.html` in a browser. There is nothing to install or build.
 
 The page loads its fonts from Google Fonts. Without internet it still works, with your computer's own fonts. Progress is saved in your browser only.
 
