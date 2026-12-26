@@ -11,8 +11,9 @@ An interactive website that teaches Chinese mahjong (Hong Kong style) to complet
   - Intermediate: scoring, waits, what to throw, planning a hand
   - Advanced: safe play, attack or defend, big hands, other styles
 - **A playable table** against three computer players, with a coach that explains each move
-- **11 practice drills** with new questions every time
+- **12 practice drills** with new questions every time
 - **A score calculator** and **a cheat sheet**
+- **Common Mandarin words** with characters, pinyin, pronunciation hints and meanings
 
 ## Run it
 
@@ -31,6 +32,7 @@ The page loads its fonts from Google Fonts. Without internet it still works, wit
 | `js/tiles.js` | Draws the tiles |
 | `js/drills.js` | Practice drills, small widgets and the calculator |
 | `js/play.js` | The table you play at |
+| `js/words.js` | Mandarin words and their drill |
 | `js/quiz.js` | Questions at the end of each lesson |
 | `js/app.js` | Pages, menu and progress |
 

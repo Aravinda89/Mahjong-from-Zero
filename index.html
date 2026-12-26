@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <title>Mahjong from Zero</title>
-<meta name="claude:search" content="An interactive course that teaches Hong Kong style Chinese mahjong to complete beginners, in 17 short lessons from tiles and turns to scoring and defence. It has practice drills, a faan score calculator, a cheat sheet, and a playable table against three computer players with a coach. Jade green felt with ivory tiles. Also known as mah-jongg tutorial, majiang lessons, or how to play mahjong.">
+<meta name="claude:search" content="An interactive course that teaches Hong Kong style Chinese mahjong to complete beginners, in 17 short lessons from tiles and turns to scoring and defence. It has practice drills, a faan score calculator, a cheat sheet, common Mandarin words with pinyin and meanings, and a playable table against three computer players with a coach. Jade green felt with ivory tiles. Also known as mah-jongg tutorial, majiang lessons, or how to play mahjong.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap&text=一二三四五六七八九萬東南西北中發梅蘭菊竹春夏秋冬上碰槓食糊自摸叫莊家番筒索白吃胡聽牌麻將">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&display=swap&text=一七万三下不东中九了二五你來係八六关再出到刻北十南发吃听和喜四好子客家对将將對局平幺庄恭打摸杠条来東板條槓气氣沒没洗流混清牌番發白真碰等筒系紅索红聽胡自色花莊萬西要見见請謝请谢財财起輪轮过运運過關順顺風风饼麻">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header id="top"><div class="wrap">
   <a class="brand" href="#home"><mj-t>5z</mj-t> Mahjong from Zero</a>
-  <nav id="menu" aria-label="Main"><a href="#home">Course</a><a href="#practice">Practice</a><a href="#play">Play</a><a href="#calculator">Calculator</a><a href="#cheatsheet">Cheat sheet</a></nav>
+  <nav id="menu" aria-label="Main"><a href="#home">Course</a><a href="#practice">Practice</a><a href="#play">Play</a><a href="#calculator">Score</a><a href="#cheatsheet">Cheat sheet</a><a href="#words">Words</a></nav>
 </div></header>
 
 <main>
@@ -420,7 +421,7 @@
     <h2>Points</h2><div data-points></div>
     <p>On a discard, the thrower pays all of it. On a self-draw, each of the others pays half.</p>
     <h2>Words you will hear</h2>
-    <table class="stack-table"><thead><tr><th>English</th><th>Chinese</th><th>Cantonese</th><th>Mandarin</th></tr></thead><tbody>
+    <table class="stack-table glossary"><thead><tr><th>English</th><th>Chinese</th><th>Cantonese</th><th>Mandarin</th></tr></thead><tbody>
       <tr><th>Mahjong</th><td class="zh">麻將</td><td>maa4 zoeng3</td><td>májiàng</td></tr>
       <tr><th>Chow</th><td><span class="zh">上</span> / <span class="zh">吃</span></td><td>soeng5</td><td>chī</td></tr>
       <tr><th>Pung</th><td class="zh">碰</td><td>pung3</td><td>pèng</td></tr>
@@ -436,7 +437,31 @@
       <tr><th>East, South, West, North</th><td class="zh">東南西北</td><td>dung1, naam4, sai1, bak1</td><td>dōng, nán, xī, běi</td></tr>
       <tr><th>Red, green, white dragon</th><td class="zh">中發白</td><td>zung1, faat3, baak6</td><td>zhōng, fā, bái</td></tr>
     </tbody></table>
-    <p>The numbers in the Cantonese column show the tone.</p>
+    <p>The numbers in the Cantonese column show the tone. For meanings and pronunciation, see <a href="#words">Mandarin words</a>.</p>
+  </div>
+</section>
+
+<section data-view="words" hidden>
+  <div class="wrap end"><h1 style="margin-top:30px">Mandarin words</h1>
+    <p>The most useful Chinese words at a mahjong table, with their meaning. You do not need them to play, but they are fun to use. Learn the first eight, and you can follow almost any game.</p>
+    <h2>First, the four tones</h2>
+    <p>In Mandarin, the melody of a word changes its meaning. The small mark above the letter shows you the melody.</p>
+    <ul class="cards tones">
+      <li><svg viewBox="0 0 90 40" aria-hidden="true"><path d="M8 9H82"/></svg><h3><span class="py">ā</span> High and flat</h3><p>Like holding one note when you sing.</p></li>
+      <li><svg viewBox="0 0 90 40" aria-hidden="true"><path d="M8 32L82 8"/></svg><h3><span class="py">á</span> Going up</h3><p>Like asking “Huh?”</p></li>
+      <li><svg viewBox="0 0 90 40" aria-hidden="true"><path d="M8 20Q38 52 82 12"/></svg><h3><span class="py">ǎ</span> Down, then up</h3><p>Low and slow, like a doubtful “well…”</p></li>
+      <li><svg viewBox="0 0 90 40" aria-hidden="true"><path d="M8 7L82 34"/></svg><h3><span class="py">à</span> Falling</h3><p>Short and strong, like “No!”</p></li>
+    </ul>
+    <p>The “say” hints are only close, because English does not have all these sounds. No mark means a light, short sound.</p>
+    <p class="onlyvoice">Press <strong>Listen</strong> to hear a word spoken by your device.</p>
+    <div data-widget="words"></div>
+    <h2>Name any number tile</h2>
+    <p>Tap a tile to see what it is called.</p>
+    <div data-widget="tilename"></div>
+    <h2>Practice: what does it mean?</h2>
+    <div data-widget="vocab"></div>
+    <h2>Mandarin or Cantonese?</h2>
+    <p>This course teaches Hong Kong rules, and in Hong Kong people speak Cantonese. There, a winner says <em>sik wu</em>. Mandarin is spoken in most of mainland China and in Taiwan, so these words help you at many other tables. The characters above are the simplified ones used in mainland China. Mahjong tiles, Hong Kong and Taiwan use the traditional ones, shown where they are different.</p>
   </div>
 </section>
 
@@ -451,6 +476,7 @@
 <script src="js/match.js"></script>
 <script src="js/tiles.js"></script>
 <script src="js/drills.js"></script>
+<script src="js/words.js"></script>
 <script src="js/play.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/app.js"></script>

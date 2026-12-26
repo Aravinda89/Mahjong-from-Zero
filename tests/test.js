@@ -118,6 +118,28 @@ is('best split is chosen: 111222333', sc('111222333m44p'.replace('44p', '444p') 
 is('not a win', M.score({ hand: M.parse('123m456p789s1112z9m') }), null);
 is('all kongs', M.score({ hand: M.parse('55p'), melds: [0, 5, 20, 27].map(t => ({ type: 'kong', t })) }).faan, 13);
 
+// --- Mandarin words ---
+{
+  const fs = require("fs"), path = require("path"), read = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+  const words = require("../js/words.js").flatMap(g => g.list);
+  const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  is("no word twice", new Set(words.map(w => w[0])).size, words.length);
+  is("no meaning twice", new Set(words.map(w => w[3])).size, words.length);
+  for (const [c, p, say, mean, , trad, tile] of words) {
+    is("one pinyin syllable for each character: " + c, p.split(" ").length, [...c].length);
+    is("one hint for each syllable: " + c, say.split(" ").length, [...c].length);
+    is("plain letters under the tone marks: " + c, /^[a-z ]+$/.test(plain(p)), true);
+    if (trad) is("traditional form has the same length: " + c, [...trad].length, [...c].length);
+    if (tile) is("shows a tile: " + c, M.parse(tile).length, 1);
+    is("has a meaning: " + c, mean.length > 1, true);
+  }
+  // The web fonts are cut down to the characters we use, so every one must be in the list.
+  const html = read("index.html"), han = /[\u4e00-\u9fff]/g;
+  const have = new Set([...html.matchAll(/&text=([^"]+)"/g)].map(m => m[1]).join(""));
+  const used = new Set((html.replace(/<link[^>]+>/g, "") + read("js/words.js") + read("js/tiles.js")).match(han));
+  is("characters missing from the fonts", [...used].filter(x => !have.has(x)).join(""), "");
+}
+
 // --- Example hands typed into the lessons ---
 {
   const src = require("fs").readFileSync(require("path").join(__dirname, "../js/drills.js"), "utf8");

@@ -36,7 +36,7 @@ button:disabled { cursor: default }
 .wrap { max-width: 1120px; margin-inline: auto; padding-inline: max(16px, 4vw) }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden }
-.zh { font-family: "Noto Serif TC", "Songti TC", PMingLiU, MingLiU, SimSun, serif; font-weight: 900 }
+.zh { font-family: "Noto Serif TC", "Noto Serif SC", "Songti TC", PMingLiU, MingLiU, SimSun, serif; font-weight: 900 }
 /* Plain selectors only: these texts are cloned by <use>, so rules with a parent do not reach them. */
 .ix { font-family: Gabarito, "Trebuchet MS", sans-serif; font-weight: 700; opacity: var(--ix, 1) }
 .nohelp { --ix: 0 }
@@ -106,7 +106,7 @@ button.t[aria-pressed=true] { outline: 3px solid #ffd35c; outline-offset: 1px; t
 .head .where { font-size: 15px; opacity: .85; margin-top: 8px }
 .head .t { --w: clamp(84px, 13vw, 128px); transform: rotate(8deg); margin-block: -8px }
 .body { padding-block: 10px 6px }
-.panel, [data-widget]:not([data-widget^=faan]):not([data-widget=play]):not([data-widget=calc]):not([data-widget=practice]) { background: var(--panel); border-radius: 16px; padding: clamp(14px, 2.4vw, 24px); margin-block: 18px }
+.panel, [data-widget]:not([data-widget^=faan]):not([data-widget=play]):not([data-widget=calc]):not([data-widget=practice]):not([data-widget=words]) { background: var(--panel); border-radius: 16px; padding: clamp(14px, 2.4vw, 24px); margin-block: 18px }
 .stage { --w: clamp(38px, 5.2vw, 50px); background: var(--felt); color: #f4fbf7; border-radius: 12px; padding: 20px 16px 24px; margin-block: 14px; overflow-x: auto }
 .stage.one { --w: 104px; display: grid; justify-items: center }
 .stage.tray { display: flex; gap: 6px; min-height: 104px; align-items: center }
@@ -180,6 +180,21 @@ fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 16p
 .menu { display: grid; gap: 6px } .menu button { text-align: start }
 .practice .panel { margin: 0; min-height: 400px }
 
+/* Mandarin words */
+.zh[lang=zh-Hans] { font-family: "Noto Serif SC", "Songti SC", SimSun, serif }
+.py { font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 700 }
+.glossary td:last-child { font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif }
+.word .more .py { color: inherit; font-size: inherit; font-weight: 400; margin: 0 } .more .zh { white-space: nowrap }
+.tones { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.tones svg { width: 90px; height: 40px; display: block; margin-bottom: 10px } .tones path { fill: none; stroke: var(--red); stroke-width: 6; stroke-linecap: round } .tones .py { font-size: 26px; margin-inline-end: 6px }
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 34px; margin-top: 12px }
+.word { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line) }
+.sign { --w: 34px; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 30px; line-height: 1.15 }
+.word strong { font: 700 18px/1.25 var(--title); display: block } .word p { margin: 3px 0 0 } .word .py { color: var(--red); font-size: 18px; margin-inline-end: 6px } .like { color: var(--soft); display: inline-block } .word .more { font-size: 15px; line-height: 1.4; color: var(--soft) }
+.ear, .onlyvoice { display: none } .canspeak .onlyvoice { display: block }
+.canspeak .ear { display: inline-block; min-height: 44px; padding: 6px 13px; border: 1.5px solid currentColor; border-radius: 10px; background: transparent; font-weight: 700; font-size: 15px } .big .ear { margin-top: 10px }
+.flash { text-align: center; font-size: clamp(44px, 9vw, 68px); line-height: 1.2 } .flash span + span { display: block; font-size: 24px; margin-top: 6px }
+
 /* Calculator */
 .calc { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 30px; margin-block: 18px 60px; align-items: start }
 .nine { display: grid; grid-template-columns: repeat(9, minmax(0, 46px)); gap: 4px; --w: 100%; margin-bottom: 6px } .nine .t { --e: 2.4px; width: 100%; height: auto; aspect-ratio: 3/4; border-radius: 6px }
@@ -210,13 +225,15 @@ footer { background: var(--felt2); color: #dcefe8; padding-block: 26px 34px; fon
 @media (max-width: 900px) {
   .fan { display: none }
   #course { grid-template-columns: minmax(0, 1fr) }
+  .tones { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .calc { grid-template-columns: minmax(0, 1fr) } .result { position: static }
   .practice { grid-template-columns: minmax(0, 1fr); gap: 14px } .menu { display: flex; overflow-x: auto; padding-bottom: 6px } .menu button { flex: none }
 }
 @media (max-width: 860px) { #menu a { padding-inline: 8px; font-size: 15px } }
 @media (max-width: 700px) {
   .setup { grid-template-columns: minmax(0, 1fr) }
-  #menu { margin-inline: -7px; width: calc(100% + 14px); justify-content: space-between; gap: 0 } #menu a { padding-inline: 6px; font-size: 14px }
+  #menu { margin-inline: -7px; width: calc(100% + 14px); justify-content: space-between; gap: 0 } #menu a { padding-inline: 4.5px; font-size: 14px }
+  .word { grid-template-columns: 76px minmax(0, 1fr) } .word .ear { grid-column: 2; justify-self: start; margin-top: 6px }
   .faans > div { grid-template-columns: 44px minmax(0, 1fr); --w: min(31px, calc((100vw - 32px - 44px) / 17)) } .faans mj-t { grid-column: 1 / -1 } .faans .groups { flex-wrap: wrap }
   .stage.hand, .mine .hand { --w: min(44px, calc((100vw - 118px) / 7)) } .t.drawn { margin-inline-start: 5px }
   .mine .hand { min-height: 0; padding-top: 18px } .mine .pond { --w: 23px; min-height: 0; margin-top: 4px } .middle { padding-block: 8px; min-height: 0 } .acts { margin-top: 14px }

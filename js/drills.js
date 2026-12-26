@@ -50,7 +50,7 @@ const Widgets = (() => {
     }
   }
 
-  const W = {};
+  const W = { makeDrill: drill };
 
   // ---- Lesson 1: jumbled hand, then sorted ----
   W.sort = el => {
@@ -496,7 +496,7 @@ const Widgets = (() => {
   // ---- Practice page: one drill at a time ----
   const MENU = [
     ['name', 'Name the tile'], ['sets', 'Spot the set'], ['claims', 'May I take it?'], ['win', 'Is it a win?'], ['solo', 'Draw and throw'],
-    ['faan', 'Count the faan'], ['waits', 'Find the winning tiles'], ['discard', 'What to throw'], ['plan', 'Choose a plan'], ['safe', 'Safe or dangerous'], ['count', 'Count what is left'],
+    ['faan', 'Count the faan'], ['waits', 'Find the winning tiles'], ['discard', 'What to throw'], ['plan', 'Choose a plan'], ['safe', 'Safe or dangerous'], ['count', 'Count what is left'], ['vocab', 'Mandarin words'],
   ];
   W.practice = el => {
     let on = 'name';
