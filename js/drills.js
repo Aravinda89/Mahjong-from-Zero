@@ -84,10 +84,10 @@ const Widgets = (() => {
     let fam = 0, sel = 9;
     const draw = () => {
       const [title, [a, b], tip] = FAMILY[fam];
-      el.innerHTML = `<div class="tabs">${FAMILY.map((f, i) => `<button type="button" aria-pressed="${i === fam}" data-f="${i}">${f[0]}</button>`).join('')}</div>
+      el.innerHTML = `<div class="tabs">${FAMILY.map((f, i) => `<button type="button" aria-pressed="${i === fam}" data-f="${i}"><mj-w>${f[0]}</mj-w></button>`).join('')}</div>
         <p class="note">${tip}</p>
         <div class="tiles wrap pickrow">${Array.from({ length: b - a }, (_, i) => Tiles.button(a + i, `data-t="${a + i}" aria-pressed="${a + i === sel}"`)).join('')}</div>
-        <div class="big">${Tiles.html(sel)}<div><strong>${cap(MJ.name(sel))}</strong><p>${HOOK[sel] || (sel < 27 ? `The number ${MJ.num(sel)} in ${title.toLowerCase()}.` : sel >= 34 ? `Bonus tile number ${(sel - 34) % 4 + 1}. It belongs to the ${MJ.WINDS[(sel - 34) % 4]} seat.` : 'There are four copies, like almost every tile.')}</p></div></div>`;
+        <div class="big">${Tiles.html(sel)}<div><strong><mj-w>${cap(MJ.name(sel))}</mj-w></strong><p>${HOOK[sel] || (sel < 27 ? `The number ${MJ.num(sel)} in ${title.toLowerCase()}.` : sel >= 34 ? `Bonus tile number ${(sel - 34) % 4 + 1}. It belongs to the ${MJ.WINDS[(sel - 34) % 4]} seat.` : 'There are four copies, like almost every tile.')}</p></div></div>`;
       el.querySelectorAll('[data-f]').forEach(x => x.onclick = () => { fam = +x.dataset.f; sel = FAMILY[fam][1][0]; draw(); });
       el.querySelectorAll('[data-t]').forEach(x => x.onclick = () => { sel = +x.dataset.t; draw(); el.querySelector(`[data-t="${sel}"]`).focus(); });
     };
@@ -97,7 +97,7 @@ const Widgets = (() => {
     const t = rnd(34);
     const near = t < 27 ? shuffle([...Array(27).keys()].filter(x => x !== t && (x % 9 === t % 9 || MJ.suit(x) === MJ.suit(t)))) : shuffle([27, 28, 29, 30, 31, 32, 33].filter(x => x !== t));
     const list = shuffle([t, ...near.slice(0, 3)]);
-    return { ask: 'Which tile is this?', show: `<div class="stage one">${Tiles.html(t)}</div>`, choices: list.map(x => cap(MJ.name(x))), answer: list.indexOf(t), why: `This is the ${MJ.name(t)}. ${HOOK[t] || ''}` };
+    return { ask: 'Which tile is this?', show: `<div class="stage one">${Tiles.html(t)}</div>`, choices: list.map(x => cap(MJ.name(x))), answer: list.indexOf(t), why: `This is the <mj-w>${MJ.name(t)}</mj-w>. ${HOOK[t] || ''}` };
   });
 
   // ---- Lesson 3: build a set / judge a set ----
@@ -121,7 +121,7 @@ const Widgets = (() => {
       el.innerHTML = `<p class="note">Tap tiles to add them. Tap one in the tray to take it back.</p>
         <div class="tiles wrap pickrow">${stock.map(t => Tiles.button(t, `data-add="${t}"`)).join('')}</div>
         <div class="stage tray">${sel.length ? sel.map((t, i) => Tiles.button(t, `data-out="${i}"`)).join('') : '<span>Empty tray</span>'}</div>
-        <p class="verdict" aria-live="polite"><strong>${head}</strong> ${why}</p>`;
+        <p class="verdict" aria-live="polite"><strong><mj-w>${head}</mj-w></strong> ${why}</p>`;
       el.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { if (sel.length > 3) sel = []; sel.push(+b.dataset.add); sel = MJ.sort(sel); draw(); });
       el.querySelectorAll('[data-out]').forEach(b => b.onclick = () => { sel.splice(+b.dataset.out, 1); draw(); });
     };
@@ -135,14 +135,14 @@ const Widgets = (() => {
     ])();
     const [head, why] = judge(l);
     const opts = ['Chow', 'Pung', 'Kong', 'Not a set'];
-    return { ask: 'What is this?', show: `<div class="stage">${Tiles.row(shuffle(l))}</div>`, choices: opts, answer: opts.indexOf(head), why };
+    return { ask: 'What is this?', show: `<div class="stage">${Tiles.row(shuffle(l))}</div>`, choices: opts.map(x => `<mj-w>${x}</mj-w>`), answer: opts.indexOf(head), why };
   });
 
   // ---- Lesson 4: set up the table, step by step ----
   const SETUP = [
-    ['Sit down', 'Four players, one on each side. Roll dice: the highest total is <strong>East</strong>, the first dealer. South sits to East’s right, then West, then North. (This order is not the same as on a map. That is normal.)'],
-    ['Build the wall', 'Turn all tiles face down and mix them. Each player builds a row 2 tiles high and 18 long. (Playing without flowers? Then 17 long.) Push the rows together into a square.'],
-    ['Break the wall', 'East rolls three dice and counts the sides to the right, starting with East as 1. On that side, count the same number of stacks from the right end. The wall opens there. In this picture the roll was 9.'],
+    ['Sit down', 'Four players, one on each side. Roll dice: the highest total is <strong>East</strong>, the first <mj-w>dealer</mj-w>. South sits to East’s right, then West, then North. (This order is not the same as on a map. That is normal.)'],
+    ['Build the wall', 'Turn all tiles face down and <mj-w>mix</mj-w> them. Each player builds a row 2 tiles high and 18 long. (Playing without flowers? Then 17 long.) Push the rows together into a square.'],
+    ['Break the wall', 'East rolls three dice and counts the sides to the right, starting with East as 1. On that side, count the same number of stacks from the right end. The <mj-w>wall</mj-w> opens there. In this picture the roll was 9.'],
     ['Deal', 'Starting from the opening, players take 4 tiles at a time, three times round. Then one more each. East takes one extra. So East has <strong>14</strong> tiles and the others have <strong>13</strong>.'],
     ['Begin', 'If you play with flowers, everybody puts them face up and takes new tiles from the back end of the wall. Stand your tiles so only you can see them. East throws the first tile, and the game starts.'],
   ];
@@ -208,7 +208,7 @@ const Widgets = (() => {
   // ---- Lesson 6: may I take that tile? ----
   W.claims = el => drill(el, () => {
     const kind = pick(['none', 'chow', 'chow', 'pung', 'both', 'kong', 'wrongseat']);
-    const opts = ['Nothing', 'Chow', 'Pung', 'Chow or pung', 'Pung or kong'];
+    const opts = ['Nothing', 'Chow', 'Pung', 'Chow or pung', 'Pung or kong'].map(x => x.replace(/chow|pung|kong/gi, '<mj-w>$&</mj-w>'));
     for (;;) {
       const t = kind === 'pung' && Math.random() < 0.4 || kind === 'kong' ? rnd(34) : rnd(27);
       let from = kind === 'chow' || kind === 'both' ? 3 : kind === 'wrongseat' ? pick([1, 2]) : pick([1, 2, 3]);
@@ -264,7 +264,7 @@ const Widgets = (() => {
       return {
         ask: `How many faan? You are <strong>${MJ.WINDS[seat]}</strong>, the round is <strong>${MJ.WINDS[round]}</strong>. You won ${selfDraw ? 'by <strong>self-draw</strong>' : 'on a discard'}, and you ${concealed ? 'claimed <strong>no sets</strong> before that' : 'had claimed some sets before'}.`,
         show: `<div class="stage">${Tiles.split(r.split)}</div>`, choices: list.map(n => `${n} faan`), answer: list.indexOf(r.faan),
-        why: r.items.length ? `${r.items.map(([a, b]) => `${a} ${b}`).join(' + ')} = <strong>${r.faan} faan</strong>.` : 'Nothing special here: a “chicken hand”, worth 0 faan.',
+        why: r.items.length ? `${r.items.map(([a, b]) => `<mj-w>${a}</mj-w> ${b}`).join(' + ')} = <strong>${r.faan} faan</strong>.` : 'Nothing special here: a <mj-w>chicken hand</mj-w>, worth 0 faan.',
       };
     }
   });
@@ -274,7 +274,7 @@ const Widgets = (() => {
     let f = 3, self = false;
     const draw = () => {
       const p = MJ.payments(f, 0, self ? null : 1), top = Math.max(...p);
-      el.innerHTML = `<div class="tabs"><button type="button" data-s="0" aria-pressed="${!self}">Won on a discard</button><button type="button" data-s="1" aria-pressed="${self}">Won by self-draw</button></div>
+      el.innerHTML = `<div class="tabs"><button type="button" data-s="0" aria-pressed="${!self}"><mj-w k="win on a discard">Won on a discard</mj-w></button><button type="button" data-s="1" aria-pressed="${self}"><mj-w k="self-draw">Won by self-draw</mj-w></button></div>
         <label class="range" for="payfaan">Your hand: <strong>${f} faan</strong><input id="payfaan" type="range" min="0" max="13" value="${f}"></label>
         <div class="bars">${['You', 'Mei' + (self ? '' : ' (threw it)'), 'Jun', 'Bo'].map((n, i) => `<div><span>${n}</span><i class="${p[i] < 0 ? 'neg' : ''}" style="width:${Math.abs(p[i]) / top * 55}%"></i><b>${p[i] > 0 ? '+' : p[i] < 0 ? '−' : ''}${Math.abs(p[i])}</b></div>`).join('')}</div>`;
       el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { self = b.dataset.s === '1'; draw(); });
@@ -374,7 +374,7 @@ const Widgets = (() => {
   ];
   W.plan = el => drill(el, () => {
     const [h, a, why] = pick(PLAN_HANDS);
-    return { ask: 'The table needs 3 faan. Which plan fits this starting hand best?', show: `<div class="stage">${Tiles.row(MJ.sort(MJ.parse(h)), 'wrap')}</div>`, choices: PLAN_NAMES, answer: a, why };
+    return { ask: 'The table needs 3 faan. Which plan fits this starting hand best?', show: `<div class="stage">${Tiles.row(MJ.sort(MJ.parse(h)), 'wrap')}</div>`, choices: PLAN_NAMES.map(x => `<mj-w>${x}</mj-w>`), answer: a, why };
   });
 
   // ---- Lesson 13: find the safe tile ----
@@ -452,10 +452,10 @@ const Widgets = (() => {
       ['Great winds', 13, '111z 222z 333z 444z 55p', 'Pungs of all four winds.'],
       ['All kongs', 13, '2222m 5555p 8888s 1111z 33p', 'Four kongs and a pair.'],
       ['Thirteen orphans', 13, '19m 19p 19s 1234567z 1z', 'One of each 1, 9, wind and dragon, plus one copy. The one special hand that has no sets.'],
-      ['Heavenly or earthly hand', 13, '', 'East wins with the first 14 tiles, or another player wins on East’s first discard.'],
+      ['<mj-w>Heavenly hand</mj-w> or <mj-w>earthly hand</mj-w>', 13, '', 'East wins with the first 14 tiles, or another player wins on East’s first discard.'],
     ],
   };
-  const list = rows => `<div class="faans">${rows.map(([n, f, t, d]) => `<div><b class="num">${f}</b><div><strong>${n}</strong><p>${d}</p></div>${t ? `<mj-t>${t}</mj-t>` : ''}</div>`).join('')}</div>`;
+  const list = rows => `<div class="faans">${rows.map(([n, f, t, d]) => `<div><b class="num">${f}</b><div><strong>${n.includes('<') ? n : `<mj-w>${n}</mj-w>`}</strong><p>${d}</p></div>${t ? `<mj-t>${t}</mj-t>` : ''}</div>`).join('')}</div>`;
   W['faan-hands'] = el => { el.innerHTML = list(FAAN.hands); };
   W['faan-extras'] = el => { el.innerHTML = list(FAAN.extras); };
   W['faan-limits'] = el => { el.innerHTML = list(FAAN.limits); };
@@ -476,14 +476,14 @@ const Widgets = (() => {
         <p class="note">Tap 14 tiles. Add the <strong>winning tile last</strong>. Tap a tile in the hand to remove it. For a kong, add three of the four.</p>
         ${[[9, 18], [18, 27], [0, 9], [27, 34]].map(([a, b]) => `<div class="tiles pickrow nine">${Array.from({ length: b - a }, (_, i) => Tiles.button(a + i, `data-add="${a + i}" ${c[a + i] > 3 || full ? 'disabled' : ''}`)).join('')}</div>`).join('')}
         ${seg('seat', 'Your seat', MJ.WINDS.map((x, i) => [i, x]))}${seg('round', 'Round', MJ.WINDS.map((x, i) => [i, x]))}
-        ${seg('self', 'Won by', [[true, 'Self-draw'], [false, 'Discard']])}${seg('closed', 'Claimed sets', [[true, 'None'], [false, 'One or more']])}
+        ${seg('self', 'Won by', [[true, '<mj-w>Self-draw</mj-w>'], [false, '<mj-w k="win on a discard">Discard</mj-w>']])}${seg('closed', 'Claimed sets', [[true, 'None'], [false, 'One or more']])}
         ${seg('flowers', 'Flowers', [['off', 'Not used'], ['none', 'Got none'], ['other', 'Not mine'], ['one', '1 of mine'], ['two', '2 of mine']])}
         </div><div class="result"><div class="stage hand">${s.hand.length ? s.hand.map((t, i) => Tiles.button(t, `data-out="${i}"`, i === 13 ? 'drawn' : '')).join('') : '<span>No tiles yet</span>'}</div>
         <div class="row"><span class="tally">${s.hand.length} of 14 tiles</span><button type="button" class="btn quiet" data-a="undo" ${s.hand.length ? '' : 'disabled'}>Undo</button><button type="button" class="btn quiet" data-a="clear" ${s.hand.length ? '' : 'disabled'}>Clear</button></div>
-        <div aria-live="polite">${r ? `<p class="total"><b>${r.faan}</b> faan</p><ul class="sum">${r.items.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('') || '<li><span>Chicken hand: nothing scores</span><b>0</b></li>'}</ul>
+        <div aria-live="polite">${r ? `<p class="total"><b>${r.faan}</b> faan</p><ul class="sum">${r.items.map(([a, b]) => `<li><span><mj-w>${a}</mj-w></span><b>${b}</b></li>`).join('') || '<li><span><mj-w>Chicken hand</mj-w>: nothing scores</span><b>0</b></li>'}</ul>
           <p>${s.self ? `Each other player pays you ${pay[0] / 3}. You collect <strong>${pay[0]}</strong>.` : `The player who threw the tile pays you <strong>${pay[0]}</strong>.`}${r.faan < 3 ? ' Many tables ask for at least 3 faan, so this hand could not win there.' : ''}</p>`
         : full ? '<p class="total">Not a win</p><p>These tiles do not make four sets and a pair.</p>'
-        : w.length ? `<p>Ready. You win on:</p>${Tiles.row(w)}` : '<p>Add tiles to see the score.</p>'}</div></div></div>`;
+        : w.length ? `<p><mj-w>Ready</mj-w>. You win on:</p>${Tiles.row(w)}` : '<p>Add tiles to see the score.</p>'}</div></div></div>`;
       el.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { s.hand.push(+b.dataset.add); if (s.hand.length === 13) s.hand = MJ.sort(s.hand); draw(); });
       el.querySelectorAll('[data-out]').forEach(b => b.onclick = () => { s.hand.splice(+b.dataset.out, 1); draw(); });
       el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const v = b.dataset.v; s[b.dataset.k] = v === 'true' ? true : v === 'false' ? false : v; draw(); });

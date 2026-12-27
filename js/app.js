@@ -14,7 +14,7 @@
     v.insertAdjacentHTML('afterbegin', `<header class="felt head"><div class="wrap"><div><h1>${v.dataset.title}</h1><p>${v.dataset.sum}</p><p class="where">${LEVELS[v.dataset.level]}, lesson ${i + 1} of ${lessons.length}</p></div>${Tiles.html(MJ.parse(v.dataset.icon)[0])}</div></header>`);
     const box = document.createElement('div');
     box.className = 'wrap end';
-    box.innerHTML = `<h2>Check yourself</h2><div class="quiz">${QUIZ[id].map(([q, a], n) => `<fieldset data-n="${n}"><legend>${q}</legend><div class="choices">${a.map((x, j) => `<button type="button" class="choice" data-j="${j}">${x}</button>`).join('')}</div><p class="say" aria-live="polite"></p></fieldset>`).join('')}</div>
+    box.innerHTML = `<h2>Mahjong words in this lesson</h2><div data-widget="words" data-list="${v.dataset.words}"></div><h2>Check yourself</h2><div class="quiz">${QUIZ[id].map(([q, a], n) => `<fieldset data-n="${n}"><legend>${q}</legend><div class="choices">${a.map((x, j) => `<button type="button" class="choice" data-j="${j}">${x}</button>`).join('')}</div><p class="say" aria-live="polite"></p></fieldset>`).join('')}</div>
       <nav class="steps" aria-label="Lessons">${prev ? `<a href="#${prev.dataset.view}" class="btn quiet">Back: ${prev.dataset.title}</a>` : '<a href="#home" class="btn quiet">Back to the course</a>'}
       <a href="#${next ? next.dataset.view : 'play'}" class="btn finish">${next ? `Next: ${next.dataset.title}` : 'Finish and play'}</a></nav>`;
     v.append(box);

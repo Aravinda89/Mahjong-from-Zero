@@ -120,24 +120,43 @@ is('all kongs', M.score({ hand: M.parse('55p'), melds: [0, 5, 20, 27].map(t => (
 
 // --- Mandarin words ---
 {
-  const fs = require("fs"), path = require("path"), read = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
-  const words = require("../js/words.js").flatMap(g => g.list);
-  const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  is("no word twice", new Set(words.map(w => w[0])).size, words.length);
-  is("no meaning twice", new Set(words.map(w => w[3])).size, words.length);
-  for (const [c, p, say, mean, , trad, tile] of words) {
-    is("one pinyin syllable for each character: " + c, p.split(" ").length, [...c].length);
-    is("one hint for each syllable: " + c, say.split(" ").length, [...c].length);
-    is("plain letters under the tone marks: " + c, /^[a-z ]+$/.test(plain(p)), true);
-    if (trad) is("traditional form has the same length: " + c, [...trad].length, [...c].length);
-    if (tile) is("shows a tile: " + c, M.parse(tile).length, 1);
-    is("has a meaning: " + c, mean.length > 1, true);
+  const { stamped, read } = require('./stamp.js');
+  const { WORDS, Terms } = require('../js/terms.js');
+  const words = WORDS.flatMap(g => g.list);
+  const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  is('no word twice', new Set(words.map(w => w.zh)).size, words.length);
+  is('no meaning twice', new Set(words.map(w => w.mean)).size, words.length);
+  is('no English name twice', new Set(words.flatMap(w => w.names)).size, words.flatMap(w => w.names).length);
+  is('enough words in each group for four answers', WORDS.every(g => g.list.length > 3), true);
+  for (const { zh, py, say, mean, trad, tile } of words) {
+    is('one pinyin syllable for each character: ' + zh, py.split(' ').length, [...zh].length);
+    is('one hint for each syllable: ' + zh, say.split(' ').length, [...zh].length);
+    is('plain letters under the tone marks: ' + zh, /^[a-z ]+$/.test(plain(py)), true);
+    if (trad) is('traditional form has the same length: ' + zh, [...trad].length, [...zh].length);
+    if (tile) is('shows a tile: ' + zh, M.parse(tile).length, 1);
+    is('has a meaning: ' + zh, mean.length > 0, true);
   }
+  // Every English word that asks for its Chinese must be in the list.
+  const html = read('index.html'), code = read('js/drills.js') + read('js/play.js');
+  const asked = new Set();
+  for (const [, k, text] of (html + code).matchAll(/<mj-w(?: k=\\?"([^"\\]*)\\?")?>([^<]*)<\/mj-w>/g)) if (!(k || text).includes('$')) asked.add(k || text);
+  for (const [, list] of html.matchAll(/data-(?:words|list)="([^"]+)"/g)) list.split('|').forEach(w => asked.add(w));
+  is('words asked for', asked.size > 60, true);
+  is('words with no Chinese', [...asked].filter(w => !Terms.get(w)).join(', '), '');
+  is('every lesson has a word list', (html.match(/data-words="/g) || []).length, (html.match(/data-level="/g) || []).length);
+  is('tiles with no Chinese name', [...Array(34).keys()].map(M.name).filter(n => !Terms.get(n)).join(', '), '');
+  const labels = [...read('js/engine.js').matchAll(/(?:push\(\[|flat\()'([^']+)'/g)].map(m => m[1]);
+  is('scoring names found', labels.length > 20, true);
+  is('scoring names with no Chinese', labels.concat('Seat wind pung (East)', 'Round wind pung (South)', 'Red dragon pung').filter(n => !Terms.get(n)).join(', '), '');
+  const listed = [...code.matchAll(/^      \['([A-Z][^'<]+)', \d+, '/gm)].map(m => m[1]);
+  is('hands in the faan list', listed.length > 20, true);
+  is('faan list names with no Chinese', listed.filter(n => !Terms.get(n)).join(', '), '');
+  is('news line', Terms.mark('Jun claimed 5 of dots for a pung.'), 'Jun claimed <mj-w>5 of dots</mj-w> for a <mj-w>pung</mj-w>.');
   // The web fonts are cut down to the characters we use, so every one must be in the list.
-  const html = read("index.html"), han = /[\u4e00-\u9fff]/g;
-  const have = new Set([...html.matchAll(/&text=([^"]+)"/g)].map(m => m[1]).join(""));
-  const used = new Set((html.replace(/<link[^>]+>/g, "") + read("js/words.js") + read("js/tiles.js")).match(han));
-  is("characters missing from the fonts", [...used].filter(x => !have.has(x)).join(""), "");
+  const have = new Set([...html.matchAll(/&text=([^"]+)"/g)].map(m => m[1]).join(''));
+  const used = new Set((html.replace(/<link[^>]+>/g, '') + read('js/terms.js') + read('js/tiles.js')).match(/[\u4e00-\u9fff]/g));
+  is('characters missing from the fonts', [...used].filter(x => !have.has(x)).join(''), '');
+  is('file versions are up to date (if not, run: node tests/stamp.js)', stamped() === html, true);
 }
 
 // --- Example hands typed into the lessons ---

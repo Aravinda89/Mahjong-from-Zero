@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gabarito:wght@700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap&text=一二三四五六七八九萬東南西北中發梅蘭菊竹春夏秋冬上碰槓食糊自摸叫莊家番筒索白吃胡聽牌麻將">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&display=swap&text=一七万三下不东中九了二五你來係八六关再出到刻北十南发吃听和喜四好子客家对将將對局平幺庄恭打摸杠条来東板條槓气氣沒没洗流混清牌番發白真碰等筒系紅索红聽胡自色花莊萬西要見见請謝请谢財财起輪轮过运運過關順顺風风饼麻">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&display=swap&text=一七万三上下不东两中九了二五你來係元全兩八六关再出到刻前加北十单南危双发台吃吊听和喜單四国圈國地坎墙大天好子字守安宝客家寶对将將對小局川平幺庄底开张張恭打抢捞搶摸撈攻放无日明暗月本杠条来東板标條槓標正气氣沒没洗流海混清港湾灣灯炮点無熟燈牆牌生番發白真碰等筒箭系紅索红美聽胡自臺色花莊莲萬蓮西要見见詐請謝诈请谢財财起輪轮边过运进進運過邊釣钓門開關门防险險雙雞面順顺風风饼香骰鸡麻">
+<link rel="stylesheet" href="css/style.css?v=88839347">
 </head>
 <body>
 <header id="top"><div class="wrap">
@@ -40,12 +40,12 @@
 
 <!-- ============ BEGINNER ============ -->
 
-<section data-view="goal" data-level="1" data-icon="5z" data-title="The goal" data-sum="What mahjong is, and what you try to build." hidden>
+<section data-view="goal" data-words="Mahjong|Tile|Draw|Throw|Run|Three the same|Pair|Win" data-level="1" data-icon="5z" data-title="The goal" data-sum="What mahjong is, and what you try to build." hidden>
   <div class="wrap body">
-    <p>Mahjong is like the card game rummy, but with tiles. Four people play. Each one holds 13 tiles that nobody else can see.</p>
-    <p>On your turn you <strong>take one tile</strong> and <strong>throw one away</strong>. Little by little your hand gets better. The first player with a complete hand wins.</p>
+    <p><mj-w>Mahjong</mj-w> is like the card game rummy, but with tiles. Four people play. Each one holds 13 tiles that nobody else can see.</p>
+    <p>On your turn you <strong>take one tile</strong><mj-w k="draw"></mj-w> and <strong>throw one away</strong><mj-w k="throw"></mj-w>. Little by little your hand gets better. The first player with a complete hand wins.</p>
     <p class="key">A complete hand is 4 sets and 1 pair: 14 tiles.</p>
-    <p>A set is usually three tiles: three numbers in a row, or three the same. Try it here.</p>
+    <p>A set is usually three tiles: <mj-w k="run">three numbers in a row</mj-w>, or <mj-w>three the same</mj-w>. Try it here.</p>
     <div data-widget="sort"></div>
     <h2>Two things to know first</h2>
     <ul>
@@ -55,30 +55,30 @@
   </div>
 </section>
 
-<section data-view="tiles" data-level="1" data-icon="1s" data-title="Meet the tiles" data-sum="Three suits, seven honors. Learn to name each one." hidden>
+<section data-view="tiles" data-words="Dots|Bamboo|Characters|Winds|Dragons|Honors|Ends|Flowers" data-level="1" data-icon="1s" data-title="Meet the tiles" data-sum="Three suits, seven honors. Learn to name each one." hidden>
   <div class="wrap body">
     <p>There are only 34 different tiles, and four copies of each. That makes 136. Tap a family, then tap a tile.</p>
     <div data-widget="explorer"></div>
     <h2>The three families you need</h2>
     <ul class="cards">
-      <li><h3>Suits</h3><p>Dots, bamboo and characters. Each has the numbers 1 to 9. Most of your hand will be these.</p><mj-t>3p 3s 3m</mj-t></li>
-      <li><h3>Winds</h3><p>East, South, West, North. No numbers.</p><mj-t>1234z</mj-t></li>
-      <li><h3>Dragons</h3><p>Red, green, white. No numbers. A set of them is always worth points.</p><mj-t>567z</mj-t></li>
+      <li><h3>Suits</h3><p><mj-w>Dots</mj-w>, <mj-w>bamboo</mj-w> and <mj-w>characters</mj-w>. Each has the numbers 1 to 9. Most of your hand will be these.</p><mj-t>3p 3s 3m</mj-t></li>
+      <li><h3><mj-w>Winds</mj-w></h3><p>East, South, West, North. No numbers.</p><mj-t>1234z</mj-t></li>
+      <li><h3><mj-w>Dragons</mj-w></h3><p>Red, green, white. No numbers. A set of them is always worth points.</p><mj-t>567z</mj-t></li>
     </ul>
-    <p>Winds and dragons together are called <strong>honors</strong>. The 1s and 9s are called <strong>ends</strong> or terminals.</p>
+    <p>Winds and dragons together are called <strong><mj-w>honors</mj-w></strong>. The 1s and 9s are called <strong>ends</strong> or terminals<mj-w k="ends"></mj-w>.</p>
     <p>The small numbers in the corners are there to help you. Real sets often have none. You can hide them at the bottom of this page when you are ready.</p>
     <h2>Practice: name the tile</h2>
     <div data-widget="name"></div>
   </div>
 </section>
 
-<section data-view="sets" data-level="1" data-icon="5p" data-title="Sets and pairs" data-sum="Chow, pung, kong and pair: the building blocks." hidden>
+<section data-view="sets" data-words="Chow|Pung|Kong|Run|Three the same|Pair|The eyes" data-level="1" data-icon="5p" data-title="Sets and pairs" data-sum="Chow, pung, kong and pair: the building blocks." hidden>
   <div class="wrap body">
     <ul class="cards">
-      <li><h3>Chow</h3><p>Three numbers in a row, in the same suit. Say “chow”.</p><mj-t>456s</mj-t></li>
-      <li><h3>Pung</h3><p>Three of the same tile. Any tile works. Say “pung”.</p><mj-t>888p</mj-t></li>
-      <li><h3>Kong</h3><p>Four of the same tile. It still counts as one set.</p><mj-t>7777z</mj-t></li>
-      <li><h3>Pair</h3><p>Two of the same tile. You need exactly one. Some people call it “the eyes”.</p><mj-t>22m</mj-t></li>
+      <li><h3><mj-w>Chow</mj-w></h3><p>Three numbers in a row, in the same suit. Say “chow”.</p><mj-t>456s</mj-t></li>
+      <li><h3><mj-w>Pung</mj-w></h3><p>Three of the same tile. Any tile works. Say “pung”.</p><mj-t>888p</mj-t></li>
+      <li><h3><mj-w>Kong</mj-w></h3><p>Four of the same tile. It still counts as one set.</p><mj-t>7777z</mj-t></li>
+      <li><h3><mj-w>Pair</mj-w></h3><p>Two of the same tile. You need exactly one. Some people call it <mj-w k="the eyes">“the eyes”</mj-w>.</p><mj-t>22m</mj-t></li>
     </ul>
     <p class="key">Winds and dragons can never be a chow. They have no numbers.</p>
     <h2>Build your own set</h2>
@@ -88,25 +88,25 @@
   </div>
 </section>
 
-<section data-view="table" data-level="1" data-icon="1z" data-title="Setting up the table" data-sum="Seats, the wall, and dealing the tiles." hidden>
+<section data-view="table" data-words="Dealer|Wall|Mix|Dice|East|South|West|North|Seat wind|Round wind" data-level="1" data-icon="1z" data-title="Setting up the table" data-sum="Seats, the wall, and dealing the tiles." hidden>
   <div class="wrap body">
     <p>Setting up looks difficult, but it is always the same five steps. If you play on a phone or computer, it happens by itself.</p>
     <div data-widget="setup"></div>
     <h2>Two winds to remember</h2>
     <ul class="cards">
-      <li><h3>Your seat wind</h3><p>East, South, West or North: your place at the table. It changes when the dealer changes.</p></li>
-      <li><h3>The round wind</h3><p>The same for everybody. It starts as East. When all four players have been dealer, the next round is South, then West, then North.</p></li>
+      <li><h3><mj-w k="seat wind">Your seat wind</mj-w></h3><p>East, South, West or North: your place at the table. It changes when the dealer changes.</p></li>
+      <li><h3><mj-w k="round wind">The round wind</mj-w></h3><p>The same for everybody. It starts as East. When all four players have been dealer, the next round is South, then West, then North.</p></li>
     </ul>
-    <p>If East wins, or nobody wins, East stays the dealer. If somebody else wins, the player to East’s right becomes the new East. A full game is four rounds, so at least 16 hands.</p>
+    <p>If East wins, or nobody wins, East stays the <mj-w>dealer</mj-w>. If somebody else wins, the player to East’s right becomes the new East. A full game is four rounds, so at least 16 hands.</p>
   </div>
 </section>
 
-<section data-view="turn" data-level="1" data-icon="7p" data-title="Your turn" data-sum="Draw one, throw one. Try it alone first." hidden>
+<section data-view="turn" data-words="Draw|Throw|Wall|Win" data-level="1" data-icon="7p" data-title="Your turn" data-sum="Draw one, throw one. Try it alone first." hidden>
   <div class="wrap body">
     <ol class="ranks">
-      <li><div><strong>Draw</strong>Take the next tile from the wall. Now you hold 14.</div></li>
+      <li><div><strong><mj-w>Draw</mj-w></strong>Take the next tile from the wall. Now you hold 14.</div></li>
       <li><div><strong>Look</strong>Is your hand complete? Then show it: you win. If not, find the tile that helps you least.</div></li>
-      <li><div><strong>Throw</strong>Put that tile face up in the middle. You hold 13 again, and the player on your right goes next.</div></li>
+      <li><div><strong><mj-w>Throw</mj-w></strong>Put that tile face up in the middle. You hold 13 again, and the player on your right goes next.</div></li>
     </ol>
     <p>That is the whole game. Practise it here alone, with a small goal first.</p>
     <div data-widget="solo"></div>
@@ -114,14 +114,14 @@
   </div>
 </section>
 
-<section data-view="claims" data-level="1" data-icon="6z" data-title="Taking a thrown tile" data-sum="Call chow, pung or kong to speed up your hand." hidden>
+<section data-view="claims" data-words="Chow|Pung|Kong|Win|Pass|Concealed hand" data-level="1" data-icon="6z" data-title="Taking a thrown tile" data-sum="Call chow, pung or kong to speed up your hand." hidden>
   <div class="wrap body">
     <p>You do not always have to wait for the wall. When another player throws a tile you need, you may be able to take it.</p>
     <ul class="cards">
-      <li><h3>Chow</h3><p>You hold two tiles of a run. Only from the player on your <strong>left</strong>.</p><mj-t labels="You hold|Thrown">46s 5s</mj-t></li>
-      <li><h3>Pung</h3><p>You hold a pair. From <strong>anybody</strong>.</p><mj-t labels="You hold|Thrown">88p 8p</mj-t></li>
-      <li><h3>Kong</h3><p>You hold three. From <strong>anybody</strong>. Then draw one extra tile from the back of the wall.</p><mj-t labels="You hold|Thrown">222m 2m</mj-t></li>
-      <li><h3>Win</h3><p>The tile completes your whole hand. From <strong>anybody</strong>, for any kind of set or the pair.</p><mj-t labels="You hold|Thrown">5z 5z</mj-t></li>
+      <li><h3><mj-w>Chow</mj-w></h3><p>You hold two tiles of a run. Only from the player on your <strong>left</strong>.</p><mj-t labels="You hold|Thrown">46s 5s</mj-t></li>
+      <li><h3><mj-w>Pung</mj-w></h3><p>You hold a pair. From <strong>anybody</strong>.</p><mj-t labels="You hold|Thrown">88p 8p</mj-t></li>
+      <li><h3><mj-w>Kong</mj-w></h3><p>You hold three. From <strong>anybody</strong>. Then draw one extra tile from the back of the wall.</p><mj-t labels="You hold|Thrown">222m 2m</mj-t></li>
+      <li><h3><mj-w>Win</mj-w></h3><p>The tile completes your whole hand. From <strong>anybody</strong>, for any kind of set or the pair.</p><mj-t labels="You hold|Thrown">5z 5z</mj-t></li>
     </ul>
     <h2>What happens next</h2>
     <ol class="ranks">
@@ -132,22 +132,22 @@
     <p class="key">Win beats pung and kong. Pung and kong beat chow.</p>
     <p>If two players can win on the same tile, the usual rule is that the next one in turn order gets it. Some tables let both win.</p>
     <h2>Taking is not free</h2>
-    <p>An open set shows everybody what you collect, and you lose the bonus for a concealed hand. Take a tile when it really brings you closer, not only because you can.</p>
+    <p>An open set shows everybody what you collect, and you lose the bonus for a <mj-w>concealed hand</mj-w>. Take a tile when it really brings you closer, not only because you can.</p>
     <h2>Practice: may I take it?</h2>
     <div data-widget="claims"></div>
   </div>
 </section>
 
-<section data-view="winning" data-level="1" data-icon="9m" data-title="Your first win" data-sum="Check your hand, then play a real game." hidden>
+<section data-view="winning" data-words="Win|Self-draw|Win on a discard|False win|Faan" data-level="1" data-icon="9m" data-title="Your first win" data-sum="Check your hand, then play a real game." hidden>
   <div class="wrap body">
-    <p>You can win in two ways: you <strong>draw</strong> the last tile yourself, or another player <strong>throws</strong> it. Before you say “win” (in Cantonese, <em>sik wu</em>), check three things.</p>
+    <p>You can win in two ways: you <strong>draw</strong> the last tile yourself<mj-w k="self-draw"></mj-w>, or another player <strong>throws</strong> it<mj-w k="win on a discard"></mj-w>. Before you say “win”<mj-w k="win"></mj-w>, check three things.</p>
     <ol class="ranks">
       <li><div><strong>Four sets</strong>Open sets on the table count too.</div></li>
       <li><div><strong>One pair</strong>Exactly one.</div></li>
-      <li><div><strong>Enough faan</strong>Faan are the points of your hand. Many tables ask for at least 3. While you learn, play with no minimum. Lesson 8 explains them.</div></li>
+      <li><div><strong><mj-w k="faan">Enough faan</mj-w></strong>Faan are the points of your hand. Many tables ask for at least 3. While you learn, play with no minimum. Lesson 8 explains them.</div></li>
     </ol>
     <div class="show"><mj-t labels="Chow|Chow|Pung|Chow|Pair">123p 678p 444s 345m 77z</mj-t></div>
-    <p>Do not call a win by mistake. At most tables a false win is punished hard: you pay all three others.</p>
+    <p>Do not call a win by mistake. At most tables a <mj-w>false win</mj-w> is punished hard: you pay all three others.</p>
     <h2>Practice: is it a win?</h2>
     <div data-widget="win"></div>
     <h2>Now play a real hand</h2>
@@ -158,10 +158,10 @@
 
 <!-- ============ INTERMEDIATE ============ -->
 
-<section data-view="faan" data-level="2" data-icon="7z" data-title="Scoring: faan" data-sum="What makes a hand valuable, with examples." hidden>
+<section data-view="faan" data-words="Faan|Minimum|Common hand|All pungs|Mixed one suit|Full one suit|Self-draw|Concealed hand|Chicken hand" data-level="2" data-icon="7z" data-title="Scoring: faan" data-sum="What makes a hand valuable, with examples." hidden>
   <div class="wrap body">
-    <p>A win is worth <strong>faan</strong> (say “fahn”). Special things in your hand give faan, and you add them together. More faan means more points.</p>
-    <p class="key">Most Hong Kong tables ask for at least 3 faan to win.</p>
+    <p>A win is worth <strong><mj-w>faan</mj-w></strong>. Say “fahn”. Special things in your hand give faan, and you add them together. More faan means more points.</p>
+    <p class="key">Most Hong Kong tables ask for at least 3 faan to win<mj-w k="minimum"></mj-w>.</p>
     <h2>The kind of hand</h2>
     <div data-widget="faan-hands"></div>
     <h2>Extra faan</h2>
@@ -175,7 +175,7 @@
   </div>
 </section>
 
-<section data-view="points" data-level="2" data-icon="8p" data-title="Who pays" data-sum="From faan to points, and who gives them to you." hidden>
+<section data-view="points" data-words="Faan|Win on a discard|Self-draw" data-level="2" data-icon="8p" data-title="Who pays" data-sum="From faan to points, and who gives them to you." hidden>
   <div class="wrap body">
     <p>Faan are changed into points with a table. The points grow fast, so one big hand can be worth many small ones.</p>
     <div data-points></div>
@@ -183,24 +183,24 @@
     <h2>Who pays you</h2>
     <div data-widget="pay"></div>
     <ul>
-      <li><strong>Win on a discard:</strong> the player who threw the tile pays everything.</li>
-      <li><strong>Win by self-draw:</strong> each of the other three pays half. Together that is one and a half times as much.</li>
+      <li><strong><mj-w>Win on a discard</mj-w>:</strong> the player who threw the tile pays everything.</li>
+      <li><strong><mj-w k="self-draw">Win by self-draw</mj-w>:</strong> each of the other three pays half. Together that is one and a half times as much.</li>
     </ul>
     <p>Some tables share the cost of a discard between all three losers, and many stop counting at 8 or 10 faan. Ask before you begin.</p>
   </div>
 </section>
 
-<section data-view="waits" data-level="2" data-icon="4p" data-title="Ready hands and waits" data-sum="See which tiles finish your hand, and how many there are." hidden>
+<section data-view="waits" data-words="Ready|Two-sided|Three-sided|Closed|Edge|Two pairs|Single" data-level="2" data-icon="4p" data-title="Ready hands and waits" data-sum="See which tiles finish your hand, and how many there are." hidden>
   <div class="wrap body">
-    <p>When one more tile completes your hand, you are <strong>ready</strong>. The tiles you need are your <strong>wait</strong>. Some waits are much better than others.</p>
+    <p>When one more tile completes your hand, you are <strong><mj-w>ready</mj-w></strong>. The tiles you need are your <strong>wait</strong>. Some waits are much better than others.</p>
     <h2>The basic waits</h2>
     <ul class="cards">
-      <li><h3>Two-sided</h3><p>Two neighbours, open on both ends. Best.</p><mj-t labels="Hold|Wait for">45p 36p</mj-t></li>
-      <li><h3>Closed</h3><p>The middle is missing.</p><mj-t labels="Hold|Wait for">46p 5p</mj-t></li>
-      <li><h3>Edge</h3><p>1-2 or 8-9. Only one side is open.</p><mj-t labels="Hold|Wait for">12p 3p</mj-t></li>
-      <li><h3>Two pairs</h3><p>Either one becomes a pung.</p><mj-t labels="Hold|Wait for">55p11z 5p1z</mj-t></li>
-      <li><h3>Single</h3><p>Four sets are done. You need the second tile of the pair.</p><mj-t labels="Hold|Wait for">7z 7z</mj-t></li>
-      <li><h3>Three-sided</h3><p>Five in a row wait on three tiles.</p><mj-t labels="Hold|Wait for">34567p 258p</mj-t></li>
+      <li><h3><mj-w>Two-sided</mj-w></h3><p>Two neighbours, open on both ends. Best.</p><mj-t labels="Hold|Wait for">45p 36p</mj-t></li>
+      <li><h3><mj-w>Closed</mj-w></h3><p>The middle is missing.</p><mj-t labels="Hold|Wait for">46p 5p</mj-t></li>
+      <li><h3><mj-w>Edge</mj-w></h3><p>1-2 or 8-9. Only one side is open.</p><mj-t labels="Hold|Wait for">12p 3p</mj-t></li>
+      <li><h3><mj-w>Two pairs</mj-w></h3><p>Either one becomes a pung.</p><mj-t labels="Hold|Wait for">55p11z 5p1z</mj-t></li>
+      <li><h3><mj-w>Single</mj-w></h3><p>Four sets are done. You need the second tile of the pair.</p><mj-t labels="Hold|Wait for">7z 7z</mj-t></li>
+      <li><h3><mj-w>Three-sided</mj-w></h3><p>Five in a row wait on three tiles.</p><mj-t labels="Hold|Wait for">34567p 258p</mj-t></li>
     </ul>
     <h2>How many tiles can finish it?</h2>
     <div class="bars">
@@ -219,7 +219,7 @@
   </div>
 </section>
 
-<section data-view="discards" data-level="2" data-icon="3z" data-title="What to throw" data-sum="Keep the tiles that can grow. Drop the ones that cannot." hidden>
+<section data-view="discards" data-words="Throw|Winds|Ends|Dragons|Seat wind|Two-sided|Closed|Edge" data-level="2" data-icon="3z" data-title="What to throw" data-sum="Keep the tiles that can grow. Drop the ones that cannot." hidden>
   <div class="wrap body">
     <p>Good players are fast because they keep flexible tiles. Ask of each tile: <strong>how many other tiles can work with it?</strong></p>
     <h2>Tiles that help one loose tile</h2>
@@ -231,9 +231,9 @@
     </div>
     <h2>Throw in this order</h2>
     <ol class="ranks">
-      <li><div><strong>Lonely winds that are not yours</strong>They score nothing for you, and only three tiles help them.</div></li>
-      <li><div><strong>Lonely 1s and 9s</strong>They have a neighbour on only one side.</div></li>
-      <li><div><strong>Lonely dragons and your own wind</strong>Worth 1 faan as a pung, so keep them a little longer. But do not wait too long: later they become dangerous to throw.</div></li>
+      <li><div><strong><mj-w k="winds">Lonely winds that are not yours</mj-w></strong>They score nothing for you, and only three tiles help them.</div></li>
+      <li><div><strong><mj-w k="ends">Lonely 1s and 9s</mj-w></strong>They have a neighbour on only one side.</div></li>
+      <li><div><strong><mj-w k="dragons">Lonely dragons and your own wind</mj-w></strong>Worth 1 faan as a pung, so keep them a little longer. But do not wait too long: later they become dangerous to throw.</div></li>
       <li><div><strong>Lonely middle tiles, and weak shapes</strong>Drop 1-2 or 4-6 before 4-5.</div></li>
     </ol>
     <h2>Count your blocks</h2>
@@ -244,14 +244,14 @@
   </div>
 </section>
 
-<section data-view="plans" data-level="2" data-icon="2z" data-title="Planning for 3 faan" data-sum="Four simple plans that reach the minimum." hidden>
+<section data-view="plans" data-words="Minimum|Mixed one suit|All pungs|Common hand|Concealed hand|Dragon pung|Self-draw" data-level="2" data-icon="2z" data-title="Planning for 3 faan" data-sum="Four simple plans that reach the minimum." hidden>
   <div class="wrap body">
     <p>A complete hand with too few faan cannot win. So look at your first 13 tiles and choose a plan early.</p>
     <ul class="cards">
-      <li><h3>Mixed one suit</h3><p><strong>3 faan.</strong> When you have 7 or more tiles in one suit plus honors. You may claim freely. The best plan for most players.</p><mj-t>1245789p1166z</mj-t></li>
-      <li><h3>All pungs</h3><p><strong>3 faan.</strong> When you have 4 or more pairs. You can claim from anybody.</p><mj-t>2288m55p99s44z</mj-t></li>
-      <li><h3>Closed common hand</h3><p><strong>1 + 1 + 1.</strong> Four chows, no claims, and a self-draw. Good when your tiles connect well. If you play with flowers and have none, you do not even need the self-draw.</p><mj-t>234m567p34s88s</mj-t></li>
-      <li><h3>Honor pungs</h3><p><strong>1 each.</strong> Two dragon pungs and a self-draw, or your own wind when it is also the round wind (2) plus one more.</p><mj-t>66z77z345s</mj-t></li>
+      <li><h3><mj-w>Mixed one suit</mj-w></h3><p><strong>3 faan.</strong> When you have 7 or more tiles in one suit plus honors. You may claim freely. The best plan for most players.</p><mj-t>1245789p1166z</mj-t></li>
+      <li><h3><mj-w>All pungs</mj-w></h3><p><strong>3 faan.</strong> When you have 4 or more pairs. You can claim from anybody.</p><mj-t>2288m55p99s44z</mj-t></li>
+      <li><h3><mj-w k="common hand">Closed common hand</mj-w></h3><p><strong>1 + 1 + 1.</strong> Four chows, no claims, and a self-draw. Good when your tiles connect well. If you play with flowers and have none, you do not even need the self-draw.</p><mj-t>234m567p34s88s</mj-t></li>
+      <li><h3><mj-w k="honors">Honor pungs</mj-w></h3><p><strong>1 each.</strong> Two dragon pungs and a self-draw, or your own wind when it is also the round wind (2) plus one more.</p><mj-t>66z77z345s</mj-t></li>
     </ul>
     <h2>Three habits</h2>
     <ul>
@@ -266,22 +266,22 @@
 
 <!-- ============ ADVANCED ============ -->
 
-<section data-view="defence" data-level="3" data-icon="8s" data-title="Safe play" data-sum="Read the table, and do not throw the winning tile." hidden>
+<section data-view="defence" data-words="Safe tile|Dangerous tile|Seen tile|Fresh tile|Win on a discard|Ready" data-level="3" data-icon="8s" data-title="Safe play" data-sum="Read the table, and do not throw the winning tile." hidden>
   <div class="wrap body">
-    <p>In one hand, only one player wins. So most of the time you will <em>not</em> win. Strong players lose little in those hands, because they do not throw the winning tile.</p>
+    <p>In one hand, only one player wins. So most of the time you will <em>not</em> win. Strong players lose little in those hands, because they do not throw the winning tile<mj-w k="win on a discard"></mj-w>.</p>
     <h2>From safe to dangerous</h2>
     <ol class="ranks">
-      <li><div><strong>The tile that player has just thrown</strong>Also a tile another player threw a moment ago, if nobody took it.</div></li>
+      <li><div><strong><mj-w k="seen tile">The tile that player has just thrown</mj-w></strong>Also a tile another player threw a moment ago, if nobody took it.</div></li>
       <li><div><strong>An honor with three copies already visible</strong>Your copy is the last one. Almost no hand can use it.</div></li>
       <li><div><strong>A tile next to a “wall”</strong>If you can see all four 8s, nobody can make 7-8-9. The 9 is much safer.</div></li>
       <li><div><strong>1s and 9s</strong>Fewer chows use them than middle tiles.</div></li>
-      <li><div><strong>Middle tiles nobody has thrown</strong>A 4, 5 or 6 fits into many waits.</div></li>
+      <li><div><strong><mj-w k="fresh tile">Middle tiles nobody has thrown</mj-w></strong>A 4, 5 or 6 fits into many waits.</div></li>
       <li><div><strong>Fresh honors late in the game, and tiles in the suit they collect</strong>Somebody may be holding a pair and waiting for exactly this.</div></li>
     </ol>
     <h2>Three signs that somebody is close</h2>
     <ul class="cards">
       <li><h3>Two open sets in one suit</h3><p>And they never throw that suit. Expect mixed or full one suit. Stop throwing it.</p><mj-t>345s 777s</mj-t></li>
-      <li><h3>Two dragon pungs</h3><p>Never throw the third dragon. It can give small or great dragons.</p><mj-t>555z 666z</mj-t></li>
+      <li><h3><mj-w k="dragon pung">Two dragon pungs</mj-w></h3><p>Never throw the third dragon. It can give small or great dragons.</p><mj-t>555z 666z</mj-t></li>
       <li><h3>They stop changing their hand</h3><p>They draw a tile and throw that same tile at once, turn after turn. They are probably ready.</p></li>
     </ul>
     <p>At some tables you pay for everybody if you throw the tile that completes a very big hand when the danger was clear to see.</p>
@@ -290,7 +290,7 @@
   </div>
 </section>
 
-<section data-view="push" data-level="3" data-icon="6m" data-title="Attack or defend" data-sum="When to go for the win, and when to give up a hand." hidden>
+<section data-view="push" data-words="Attack|Defend|Ready|Safe tile|Dangerous tile" data-level="3" data-icon="6m" data-title="Attack or defend" data-sum="When to go for the win, and when to give up a hand." hidden>
   <div class="wrap body">
     <p>Every risky tile is a bet. A 3-faan win on a discard brings you 8 points. If you throw the winning tile for a full one-suit hand (7 faan), you lose 48.</p>
     <div class="bars">
@@ -298,7 +298,7 @@
       <div><span>You pay for 5 faan</span><i class="neg" style="width:27%"></i><b>−24</b></div>
       <div><span>You pay for 7 faan</span><i class="neg" style="width:54%"></i><b>−48</b></div>
     </div>
-    <p class="key">Close to a win: attack. Far from a win: defend.</p>
+    <p class="key">Close to a win: <mj-w>attack</mj-w>. Far from a win: <mj-w>defend</mj-w>.</p>
     <h2>A simple guide</h2>
     <table class="stack-table"><thead><tr><th>Your hand</th><th>Nobody looks dangerous</th><th>Somebody looks ready</th></tr></thead><tbody>
       <tr><th>Ready, good wait</th><td>Attack.</td><td>Attack, but not with the most dangerous tiles.</td></tr>
@@ -317,16 +317,16 @@
   </div>
 </section>
 
-<section data-view="endgame" data-level="3" data-icon="2s" data-title="Kongs, counting, late game" data-sum="Small decisions that experts get right." hidden>
+<section data-view="endgame" data-words="Concealed kong|Open kong|Added kong|Robbing the kong|Kong replacement|Last tile|Nobody wins" data-level="3" data-icon="2s" data-title="Kongs, counting, late game" data-sum="Small decisions that experts get right." hidden>
   <div class="wrap body">
     <h2>Three ways to kong</h2>
     <ul class="cards">
-      <li><h3>Concealed</h3><p>You drew all four yourself. Your hand still counts as concealed.</p></li>
-      <li><h3>From a discard</h3><p>You hold three and somebody throws the fourth. The set is open.</p></li>
-      <li><h3>Added</h3><p>You have an open pung and <em>draw</em> the fourth. Careful: another player may win on that tile. This is called robbing the kong.</p></li>
+      <li><h3><mj-w k="concealed kong">Concealed</mj-w></h3><p>You drew all four yourself. Your hand still counts as concealed.</p></li>
+      <li><h3><mj-w k="open kong">From a discard</mj-w></h3><p>You hold three and somebody throws the fourth. The set is open.</p></li>
+      <li><h3><mj-w k="added kong">Added</mj-w></h3><p>You have an open pung and <em>draw</em> the fourth. Careful: another player may win on that tile. This is called <mj-w>robbing the kong</mj-w>.</p></li>
     </ul>
     <h2>Should you kong?</h2>
-    <p>A kong gives you an extra draw, and 2 faan if that tile wins. But it gives the others information, and it can break your own runs.</p>
+    <p>A kong gives you an extra draw, and 2 faan if that tile wins<mj-w k="kong replacement"></mj-w>. But it gives the others information, and it can break your own runs.</p>
     <div class="show"><mj-t labels="Two finished sets. A kong of 5s would break them.">345555p</mj-t></div>
     <ul>
       <li><strong>Yes,</strong> when the four tiles are not needed in a run and you are ready or nearly ready.</li>
@@ -339,43 +339,43 @@
     <h2>The last tiles</h2>
     <ul>
       <li>With about ten tiles left, ask: can I still win? If not, throw only safe tiles.</li>
-      <li>Winning on the very last tile gives 1 extra faan, so others may still be waiting.</li>
-      <li>If nobody wins, nobody pays. A drawn hand is a good result when you were far behind.</li>
+      <li>Winning on the very last tile<mj-w k="last tile"></mj-w> gives 1 extra faan, so others may still be waiting.</li>
+      <li>If <mj-w>nobody wins</mj-w>, nobody pays. A drawn hand is a good result when you were far behind.</li>
     </ul>
   </div>
 </section>
 
-<section data-view="limit" data-level="3" data-icon="4z" data-title="The famous big hands" data-sum="Rare hands with the highest value." hidden>
+<section data-view="limit" data-words="All honors|All terminals|Four concealed pungs|Nine gates|Great winds|All kongs|Thirteen orphans|Heavenly hand|Earthly hand" data-level="3" data-icon="4z" data-title="The famous big hands" data-sum="Rare hands with the highest value." hidden>
   <div class="wrap body">
     <p>These are <strong>limit hands</strong>. They have a fixed high value, and you do not add extra faan. Some players see one only a few times in their life.</p>
     <div data-widget="faan-limits"></div>
     <h2>When to try</h2>
     <ul>
-      <li><strong>Thirteen orphans:</strong> try it with nine or more <em>different</em> ends and honors in your first tiles. You cannot claim anything until the last tile.</li>
+      <li><strong><mj-w>Thirteen orphans</mj-w>:</strong> try it with nine or more <em>different</em> ends and honors in your first tiles. You cannot claim anything until the last tile.</li>
       <li><strong>Great dragons and great winds:</strong> with three pairs of them at the start. When you open the second pung, others will stop throwing the rest.</li>
-      <li><strong>Four concealed pungs:</strong> it often grows from all pungs. If you already hold three concealed pungs, think before you claim.</li>
+      <li><strong><mj-w>Four concealed pungs</mj-w>:</strong> it often grows from all pungs. If you already hold three concealed pungs, think before you claim.</li>
     </ul>
     <p>Tables disagree about these values. Many stop at 10 or even 8 faan, so a 13-faan hand is then paid as 10 or 8.</p>
   </div>
 </section>
 
-<section data-view="styles" data-level="3" data-icon="9s" data-title="Other styles, good manners" data-sum="What changes at another table, and what to ask first." hidden>
+<section data-view="styles" data-words="Hong Kong|Chinese official|Taiwanese|Sichuan|Japanese|American|Minimum|Flowers" data-level="3" data-icon="9s" data-title="Other styles, good manners" data-sum="What changes at another table, and what to ask first." hidden>
   <div class="wrap body">
     <h2>Ask these before you play</h2>
     <ol class="ranks">
-      <li><div><strong>What is the minimum?</strong>Usually 3 faan. Friendly tables use 1 or 0.</div></li>
+      <li><div><strong><mj-w k="minimum">What is the minimum?</mj-w></strong>Usually 3 faan. Friendly tables use 1 or 0.</div></li>
       <li><div><strong>What is the maximum?</strong>Often 8, 10 or 13 faan.</div></li>
-      <li><div><strong>Do we use flowers?</strong>They add luck and a few faan.</div></li>
+      <li><div><strong><mj-w k="flowers">Do we use flowers?</mj-w></strong>They add luck and a few faan.</div></li>
       <li><div><strong>Who pays for a discard?</strong>Only the player who threw it, or everybody a part.</div></li>
       <li><div><strong>Do seven pairs count?</strong>Not in basic Hong Kong rules. Tables that allow it often give 4 faan.</div></li>
     </ol>
     <h2>Styles around the world</h2>
     <table class="stack-table"><thead><tr><th>Style</th><th>What is different</th></tr></thead><tbody>
-      <tr><th>Japanese (riichi)</th><td>You can declare that you are ready with a closed hand. You may not win on a discard if you have thrown one of your own winning tiles. Bonus tiles called dora add value.</td></tr>
-      <tr><th>Chinese official</th><td>Used in international tournaments. A list of 81 scoring patterns, and at least 8 points to win.</td></tr>
-      <tr><th>Taiwanese</th><td>You hold 16 tiles, and build five sets and a pair.</td></tr>
-      <tr><th>Sichuan</th><td>Only the three suits, no chow claims, and your hand must be missing one suit. Play goes on after the first win.</td></tr>
-      <tr><th>American</th><td>Eight jokers, a trading phase called the Charleston, and a printed card that shows the allowed hands each year.</td></tr>
+      <tr><th><mj-w>Japanese (riichi)</mj-w></th><td>You can declare that you are ready with a closed hand. You may not win on a discard if you have thrown one of your own winning tiles. Bonus tiles called dora add value.</td></tr>
+      <tr><th><mj-w>Chinese official</mj-w></th><td>Used in international tournaments. A list of 81 scoring patterns, and at least 8 points to win.</td></tr>
+      <tr><th><mj-w>Taiwanese</mj-w></th><td>You hold 16 tiles, and build five sets and a pair.</td></tr>
+      <tr><th><mj-w>Sichuan</mj-w></th><td>Only the three suits, no chow claims, and your hand must be missing one suit. Play goes on after the first win.</td></tr>
+      <tr><th><mj-w>American</mj-w></th><td>Eight jokers, a trading phase called the Charleston, and a printed card that shows the allowed hands each year.</td></tr>
     </tbody></table>
     <h2>Good manners</h2>
     <ul>
@@ -397,7 +397,9 @@
 
 <section data-view="play" hidden>
   <div class="wrap"><h1 style="margin-top:20px;font-size:34px">Play</h1><p style="margin-block:4px 0;max-width:none">Tap a tile to lift it, and tap again to throw it. The yellow dot shows the coach’s choice.</p>
-  <div data-widget="play"></div></div>
+  <div data-widget="play"></div>
+  <h2 style="margin-top:0">Mahjong words at this table</h2>
+  <div data-widget="words" data-list="Draw|Throw|Chow|Pung|Kong|Win|Self-draw|Pass|Ready|Dealer|Wall|Nobody wins" style="margin-bottom:60px"></div></div>
 </section>
 
 <section data-view="calculator" hidden>
@@ -421,29 +423,29 @@
     <h2>Points</h2><div data-points></div>
     <p>On a discard, the thrower pays all of it. On a self-draw, each of the others pays half.</p>
     <h2>Words you will hear</h2>
-    <table class="stack-table glossary"><thead><tr><th>English</th><th>Chinese</th><th>Cantonese</th><th>Mandarin</th></tr></thead><tbody>
-      <tr><th>Mahjong</th><td class="zh">麻將</td><td>maa4 zoeng3</td><td>májiàng</td></tr>
-      <tr><th>Chow</th><td><span class="zh">上</span> / <span class="zh">吃</span></td><td>soeng5</td><td>chī</td></tr>
-      <tr><th>Pung</th><td class="zh">碰</td><td>pung3</td><td>pèng</td></tr>
-      <tr><th>Kong</th><td class="zh">槓</td><td>gong3</td><td>gàng</td></tr>
-      <tr><th>Win</th><td><span class="zh">食糊</span> / <span class="zh">胡</span></td><td>sik6 wu4</td><td>hú</td></tr>
-      <tr><th>Self-draw</th><td class="zh">自摸</td><td>zi6 mo1</td><td>zìmō</td></tr>
-      <tr><th>Ready</th><td><span class="zh">叫糊</span> / <span class="zh">聽牌</span></td><td>giu3 wu4</td><td>tīngpái</td></tr>
-      <tr><th>Dealer</th><td class="zh">莊家</td><td>zong1 gaa1</td><td>zhuāngjiā</td></tr>
-      <tr><th>Faan</th><td class="zh">番</td><td>faan1</td><td>fān</td></tr>
-      <tr><th>Dots</th><td class="zh">筒</td><td>tung4</td><td>tǒng</td></tr>
-      <tr><th>Bamboo</th><td class="zh">索</td><td>sok3</td><td>suǒ</td></tr>
-      <tr><th>Characters</th><td class="zh">萬</td><td>maan6</td><td>wàn</td></tr>
-      <tr><th>East, South, West, North</th><td class="zh">東南西北</td><td>dung1, naam4, sai1, bak1</td><td>dōng, nán, xī, běi</td></tr>
-      <tr><th>Red, green, white dragon</th><td class="zh">中發白</td><td>zung1, faat3, baak6</td><td>zhōng, fā, bái</td></tr>
+    <table class="stack-table glossary"><thead><tr><th>English</th><th>Chinese</th><th>Cantonese</th><th>Mandarin</th><th>The Chinese word means</th></tr></thead><tbody>
+      <tr><th>Mahjong</th><td class="zh">麻將</td><td>maa4 zoeng3</td><td>májiàng</td><td>mahjong</td></tr>
+      <tr><th>Chow</th><td><span class="zh">上</span> / <span class="zh">吃</span></td><td>soeng5</td><td>chī</td><td>eat</td></tr>
+      <tr><th>Pung</th><td class="zh">碰</td><td>pung3</td><td>pèng</td><td>bump</td></tr>
+      <tr><th>Kong</th><td class="zh">槓</td><td>gong3</td><td>gàng</td><td>bar</td></tr>
+      <tr><th>Win</th><td><span class="zh">食糊</span> / <span class="zh">胡</span></td><td>sik6 wu4</td><td>hú</td><td>win</td></tr>
+      <tr><th>Self-draw</th><td class="zh">自摸</td><td>zi6 mo1</td><td>zìmō</td><td>touched it myself</td></tr>
+      <tr><th>Ready</th><td><span class="zh">叫糊</span> / <span class="zh">聽牌</span></td><td>giu3 wu4</td><td>tīngpái</td><td>listening for a tile</td></tr>
+      <tr><th>Dealer</th><td class="zh">莊家</td><td>zong1 gaa1</td><td>zhuāngjiā</td><td>dealer</td></tr>
+      <tr><th>Faan</th><td class="zh">番</td><td>faan1</td><td>fān</td><td>times, turns</td></tr>
+      <tr><th>Dots</th><td class="zh">筒</td><td>tung4</td><td>tǒng</td><td>tube</td></tr>
+      <tr><th>Bamboo</th><td class="zh">索</td><td>sok3</td><td>suǒ</td><td>string</td></tr>
+      <tr><th>Characters</th><td class="zh">萬</td><td>maan6</td><td>wàn</td><td>ten thousand</td></tr>
+      <tr><th>East, South, West, North</th><td class="zh">東南西北</td><td>dung1, naam4, sai1, bak1</td><td>dōng, nán, xī, běi</td><td>east, south, west, north</td></tr>
+      <tr><th>Red, green, white dragon</th><td class="zh">中發白</td><td>zung1, faat3, baak6</td><td>zhōng, fā, bái</td><td>centre, get rich, white</td></tr>
     </tbody></table>
-    <p>The numbers in the Cantonese column show the tone. For meanings and pronunciation, see <a href="#words">Mandarin words</a>.</p>
+    <p>The numbers in the Cantonese column show the tone. For all words and how to say them, see <a href="#words">Mandarin words</a>.</p>
   </div>
 </section>
 
 <section data-view="words" hidden>
   <div class="wrap end"><h1 style="margin-top:30px">Mandarin words</h1>
-    <p>The most useful Chinese words at a mahjong table, with their meaning. You do not need them to play, but they are fun to use. Learn the first eight, and you can follow almost any game.</p>
+    <p>The most useful Chinese words at a mahjong table, with their meaning. You do not need them to play, but they are fun to use. Learn the first eight, and you can follow almost any game. You also see these words next to the English ones in the lessons and in the game.</p>
     <h2>First, the four tones</h2>
     <p>In Mandarin, the melody of a word changes its meaning. The small mark above the letter shows you the melody.</p>
     <ul class="cards tones">
@@ -461,7 +463,7 @@
     <h2>Practice: what does it mean?</h2>
     <div data-widget="vocab"></div>
     <h2>Mandarin or Cantonese?</h2>
-    <p>This course teaches Hong Kong rules, and in Hong Kong people speak Cantonese. There, a winner says <em>sik wu</em>. Mandarin is spoken in most of mainland China and in Taiwan, so these words help you at many other tables. The characters above are the simplified ones used in mainland China. Mahjong tiles, Hong Kong and Taiwan use the traditional ones, shown where they are different.</p>
+    <p>This course teaches Hong Kong rules, and in Hong Kong people speak Cantonese. There, a winner says <em>sik wu</em>, not <em>hú</em>. Mandarin is spoken in most of mainland China and in Taiwan, so these words help you at many other tables. The characters above are the simplified ones used in mainland China. Mahjong tiles, Hong Kong and Taiwan use the traditional ones, shown where they are different.</p>
   </div>
 </section>
 
@@ -472,13 +474,14 @@
   <p>Hong Kong style rules. Faan values and points follow the <a href="https://en.wikipedia.org/wiki/Hong_Kong_mahjong_scoring_rules">Hong Kong scoring list on Wikipedia</a>. House rules differ, so agree on them before you play. Your progress is saved in this browser only.</p>
 </div></footer>
 
-<script src="js/engine.js"></script>
-<script src="js/match.js"></script>
-<script src="js/tiles.js"></script>
-<script src="js/drills.js"></script>
-<script src="js/words.js"></script>
-<script src="js/play.js"></script>
-<script src="js/quiz.js"></script>
-<script src="js/app.js"></script>
+<script src="js/engine.js?v=f7b2b463"></script>
+<script src="js/match.js?v=a0cce4c5"></script>
+<script src="js/terms.js?v=bd4f18f4"></script>
+<script src="js/tiles.js?v=d86df1a8"></script>
+<script src="js/drills.js?v=839bf5a4"></script>
+<script src="js/words.js?v=21ede5ec"></script>
+<script src="js/play.js?v=4ada533f"></script>
+<script src="js/quiz.js?v=cb88e4b5"></script>
+<script src="js/app.js?v=6b346dd3"></script>
 </body>
 </html>
